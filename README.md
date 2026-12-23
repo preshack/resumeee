@@ -2,11 +2,9 @@
 
 > AI-powered job application assistant — paste a job description, fill in your profile once, and get a tailored LaTeX resume + cover letter with live preview and real-time chat refinement.
 
-![ApplyAI Screenshot](./screenshot-placeholder.png)
-
 ## Features
 
-- **AI Generation** — Gemini 2.0 Flash generates ATS-optimised LaTeX resume + cover letter tailored to the job description
+- **AI Generation** — Groq's `llama-3.1-8b-instant` generates ATS-optimised LaTeX resume + cover letter tailored to the job description
 - **Live LaTeX Editor** — CodeMirror 6 with syntax highlighting; edit directly
 - **Live Preview** — in-browser LaTeX rendering with A4 paper aesthetics
 - **Chat Refinement** — streaming AI chat to refine your documents in real time
@@ -24,7 +22,7 @@
 | Preview | latex.js (CDN) |
 | State | Zustand |
 | Backend | Node.js + Express + TypeScript |
-| AI | Google Gemini 2.0 Flash via `@google/generative-ai` |
+| AI | Groq (`llama-3.1-8b-instant`) via `groq-sdk` |
 | Streaming | Server-Sent Events (SSE) |
 | Deploy | Google Cloud Run |
 
@@ -35,13 +33,13 @@
 ### Prerequisites
 
 - Node.js 20+
-- A Gemini API key — get one free at [aistudio.google.com](https://aistudio.google.com)
+- A Groq API key — get one free at [console.groq.com](https://console.groq.com)
 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-username/applyai.git
-cd applyai
+git clone https://github.com/preshack/resumeee.git
+cd resumeee
 ```
 
 ### 2. Install dependencies
@@ -59,7 +57,7 @@ cd ../frontend && npm install
 ```bash
 cd ../backend
 cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY
+# Edit .env and add your GROQ_API_KEY
 ```
 
 ### 4. Start development servers
@@ -100,8 +98,8 @@ gcloud artifacts repositories create applyai \
   --repository-format=docker \
   --location=us-central1
 
-# 2. Store your Gemini API key in Secret Manager
-echo -n "YOUR_GEMINI_API_KEY" | \
+# 2. Store your Groq API key in Secret Manager
+echo -n "YOUR_GROQ_API_KEY" | \
   gcloud secrets create applyai-gemini-key --data-file=-
 
 # 3. Grant Cloud Run access to the secret
@@ -120,7 +118,7 @@ The app will be live at the Cloud Run URL shown in the deploy output.
 ## Project Structure
 
 ```
-applyai/
+resumeee/
 ├── frontend/           # React + Vite frontend
 │   └── src/
 │       ├── components/ # UI components
@@ -129,11 +127,12 @@ applyai/
 │       └── store/      # Zustand store
 ├── backend/            # Express backend
 │   └── src/
-│       ├── routes/     # /api/generate, /api/chat
+│       ├── routes/     # /api/generate, /api/chat, /api/compile
 │       ├── prompts/    # System prompts
-│       └── lib/        # Gemini client
+│       └── lib/        # Groq client (gemini.ts)
 ├── Dockerfile          # Multi-stage build
 ├── cloudbuild.yaml     # Cloud Build CI/CD
+├── LICENSE
 └── README.md
 ```
 
@@ -141,4 +140,4 @@ applyai/
 
 ## License
 
-MIT
+MIT — see the [LICENSE](LICENSE) file.

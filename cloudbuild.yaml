@@ -41,7 +41,7 @@ steps:
       - '--max-instances'
       - '10'
       - '--set-secrets'
-      - 'GEMINI_API_KEY=applyai-gemini-key:latest'
+      - 'GROQ_API_KEY=applyai-gemini-key:latest'
 
 images:
   - 'us-central1-docker.pkg.dev/$PROJECT_ID/applyai/applyai:$COMMIT_SHA'
